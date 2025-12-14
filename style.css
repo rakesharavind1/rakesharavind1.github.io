@@ -1,0 +1,283 @@
+:root {
+    --accent: #D1F366;
+    /* Neon Lime */
+    --bg-dark: #0a0a0a;
+    --text-light: #f4f4f4;
+}
+
+body {
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: #fff;
+    color: #000;
+    overflow-x: hidden;
+    cursor: none;
+    transition: background-color 1.2s cubic-bezier(0.16, 1, 0.3, 1), color 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 0;
+}
+
+/* Cursor - Main Dot */
+.cursor-dot {
+    width: 10px;
+    height: 10px;
+    background: #fff;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    transform: translate(-50%, -50%);
+    mix-blend-mode: difference;
+}
+
+/* Cursor - Trailing Circle */
+.cursor-circle {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+    mix-blend-mode: difference;
+}
+
+/* Hover State */
+.cursor-circle.hovered {
+    width: 80px;
+    height: 80px;
+    background: #fff;
+    border-color: transparent;
+    mix-blend-mode: difference;
+}
+
+/* Loader */
+.loader {
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 10001;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 5vw;
+    font-weight: bold;
+}
+
+/* Hero Sphere */
+#hero-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.9;
+    pointer-events: none;
+}
+
+/* Dark Mode Classes */
+body.dark-mode {
+    background: var(--bg-dark);
+    color: var(--text-light);
+}
+
+.dark-mode nav {
+    color: #fff;
+}
+
+/* Timeline Specifics - Updated */
+#journey-path-active {
+    filter: drop-shadow(0 0 8px var(--accent));
+}
+
+#journey-ball {
+    filter: drop-shadow(0 0 10px var(--accent));
+}
+
+/* Ensure SVG scales nicely on mobile */
+@media (max-width: 768px) {
+    #timeline-section svg {
+        /* On mobile, maybe a simpler straight line or scaled curve? */
+        /* For now, preserving aspect ratio centered */
+        height: 100%;
+        width: auto;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+}
+
+/* Marquee */
+.marquee-container {
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+}
+
+.marquee-content {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* Magnetic Buttons */
+.btn-green {
+    background-color: var(--accent);
+    color: #000;
+    padding: 1rem 2rem;
+    border-radius: 100px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: transform 0.3s;
+}
+
+.btn-green:hover {
+    transform: scale(1.05);
+}
+
+/* Navigation Padding - Responsive */
+nav {
+    padding: 30px 20px;
+    /* Mobile Padding */
+}
+
+@media (min-width: 768px) {
+    nav {
+        padding: 30px 50px;
+        /* Desktop Padding (Matches side spacing) */
+    }
+}
+
+/* Social Icons in Hero */
+.hero-socials {
+    position: absolute;
+    bottom: 120px;
+    /* Adjusted to be nicely above fold */
+    left: 20px;
+    /* Mobile Spacing */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    z-index: 50;
+}
+
+.social-line {
+    width: 1px;
+    height: 200px;
+    /* Elongated line */
+    background: #999;
+    margin-bottom: 10px;
+}
+
+.social-icon {
+    width: 24px;
+    height: 24px;
+    fill: #666;
+    transition: fill 0.3s, transform 0.3s;
+    cursor: pointer;
+}
+
+.social-icon:hover {
+    fill: #000;
+    transform: scale(1.2);
+}
+
+body.dark-mode .social-icon:hover {
+    fill: #fff;
+}
+
+@media (min-width: 768px) {
+    .hero-socials {
+        left: 50px;
+        /* Desktop Spacing */
+    }
+}
+
+/* Right Side Vertical Name - Clean and Edge Aligned */
+.vertical-name {
+    position: absolute;
+    right: 20px;
+    /* Mobile Spacing */
+    top: 50%;
+    transform: translateY(-50%);
+    /* Use writing-mode for perfect vertical alignment without rotation weirdness */
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    z-index: 40;
+    font-weight: 600;
+    letter-spacing: 3px;
+    font-size: 0.9rem;
+    color: #aaa;
+    mix-blend-mode: difference;
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .vertical-name {
+        right: 50px;
+        /* Desktop Spacing (Matches left side) */
+    }
+}
+
+/* Horizontal Scroll Section Styles */
+.horizontal-item {
+    flex-shrink: 0;
+}
+
+/* Project Card Aesthetics */
+.project-bg {
+    background: linear-gradient(135deg, #1a1a1a 0%, #050505 100%);
+    position: relative;
+    border: 1px solid #333;
+}
+
+.project-bg:hover {
+    border-color: var(--accent);
+}
+
+.project-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 24px 24px;
+    mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+    -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+    opacity: 0.3;
+    transition: opacity 0.5s;
+}
+
+.project-bg:hover .project-pattern {
+    opacity: 0.5;
+}
+
+.project-watermark {
+    position: absolute;
+    bottom: -15%;
+    right: -5%;
+    font-size: 10rem;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.03);
+    line-height: 1;
+    pointer-events: none;
+    transition: transform 0.5s ease;
+}
+
+.project-bg:hover .project-watermark {
+    transform: translateY(-10px) translateX(-5px);
+    color: rgba(209, 243, 102, 0.05);
+    /* Tint with accent on hover */
+}

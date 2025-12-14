@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>P V Rakesh | Flutter Developer & Mobile Engineer</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Loader -->
+    <div class="loader">
+        <div class="loader-text">0%</div>
+    </div>
+
+    <!-- Cursor Elements -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-circle"></div>
+
+    <!-- Nav -->
+    <nav class="fixed top-0 w-full flex justify-between items-center z-50 mix-blend-difference text-white">
+        <!-- Logo Updated to RA -->
+        <div class="text-xl font-bold tracking-tighter cursor-pointer magnetic">RA</div>
+        <div class="hidden md:flex gap-8">
+            <a href="#about" class="magnetic nav-link">About</a>
+            <a href="#work" class="magnetic nav-link">Work</a>
+            <a href="#contact" class="magnetic nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO (Light Theme) -->
+    <section class="relative h-screen flex flex-col items-center justify-center text-center px-4 overflow-hidden"
+        data-theme="light">
+        <div id="hero-canvas"></div>
+
+        <!-- Right Side Vertical Name (Aligned to Edge) -->
+        <div class="vertical-name hidden md:block">VENKATA RAKESH</div>
+
+        <!-- Socials Left Bottom -->
+        <div class="hero-socials opacity-0 hero-anim hidden md:flex">
+            <!-- The connecting line -->
+            <div class="social-line"></div>
+
+            <!-- GitHub Icon -->
+            <a href="http://github.com/rakesharavind1/" target="_blank" class="magnetic">
+                <svg class="social-icon" viewBox="0 0 24 24">
+                    <path
+                        d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+                </svg>
+            </a>
+
+            <!-- LinkedIn Icon -->
+            <a href="https://www.linkedin.com/in/rakesharavind/" target="_blank" class="magnetic">
+                <svg class="social-icon" viewBox="0 0 24 24">
+                    <path
+                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                </svg>
+            </a>
+        </div>
+
+        <div class="relative z-10 mt-10">
+            <div class="text-xl md:text-2xl mb-4 font-medium opacity-0 hero-anim">Hi! I'm Rakesh</div>
+            <h1 class="text-6xl md:text-9xl font-bold tracking-tighter leading-[0.9] hero-anim opacity-0">
+                Flutter<br>Developer
+            </h1>
+        </div>
+        <div class="absolute bottom-10 animate-bounce opacity-0 hero-anim">
+            <span class="text-sm uppercase tracking-widest">Scroll</span>
+        </div>
+    </section>
+
+    <!-- INTRO (Dark Theme) -->
+    <section class="bg-black text-white py-40 px-6 md:px-20 relative rounded-t-[3rem] -mt-10 z-20" data-theme="dark">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-3xl md:text-5xl leading-tight font-medium">
+                I'm Rakesh – a Mobile Engineer crafting <span style="color: var(--accent)">fast, scalable</span>
+                applications.
+            </p>
+            <p class="mt-8 text-xl text-gray-400 leading-relaxed max-w-2xl">
+                I specialize in building full-stack mobile solutions using Flutter and Firebase. My workflow is rooted
+                in efficiency—building systems that matter.
+            </p>
+            <div class="mt-12">
+                <a href="#about" class="btn-green magnetic nav-link">About Me ➜</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE 1 (Dark Theme) -->
+    <div class="bg-black text-white py-12" data-theme="dark">
+        <div class="marquee-container text-4xl md:text-6xl font-bold uppercase tracking-tight opacity-30">
+            <div class="marquee-content">
+                Flutter • Dart • Firebase • System Design • Mobile Engineering • UI/UX •
+                Flutter • Dart • Firebase • System Design • Mobile Engineering • UI/UX •
+            </div>
+        </div>
+    </div>
+
+    <!-- EXTRA SPACE BEFORE SCROLL SECTION -->
+    <div class="h-[10vh] bg-[#f4f4f4]" data-theme="light"></div>
+
+    <!-- SERVICES (Light Theme) - HORIZONTAL SCROLL -->
+    <section id="about"
+        class="bg-[#f4f4f4] text-black h-screen flex flex-col justify-center overflow-hidden pt-10 pb-10"
+        data-theme="light">
+        <div class="px-6 md:px-20 mb-6 w-full flex-none">
+            <div>
+                <h2 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-2">What I Do</h2>
+                <h3 class="text-3xl md:text-5xl font-bold max-w-2xl">Transforming complex problems into elegant mobile
+                    solutions.</h3>
+            </div>
+        </div>
+
+        <div class="w-full overflow-hidden flex-grow flex items-center">
+            <div class="horizontal-scroll-track flex flex-nowrap gap-8 px-6 md:px-20 w-max py-12">
+
+                <!-- Card 1: Design (Figma) -->
+                <div
+                    class="bg-[#e5e5e5] p-10 rounded-3xl w-[85vw] md:w-[600px] h-[500px] flex flex-col justify-between group hover:bg-[#d4d4d4] transition-all duration-300 relative flex-shrink-0 cursor-pointer">
+                    <div class="flex justify-between items-start">
+                        <div
+                            class="w-20 h-20 bg-[var(--accent)] rounded-full flex items-center justify-center text-3xl text-black border border-black/10">
+                            <svg role="img" viewBox="0 0 24 24" class="w-8 h-8" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <title>Figma</title>
+                                <path
+                                    d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z" />
+                            </svg>
+                        </div>
+                        <span class="text-4xl text-gray-400 font-light">01</span>
+                    </div>
+
+                    <div class="mt-auto">
+                        <h4 class="text-4xl md:text-5xl font-semibold mb-6 text-black tracking-tight leading-none">
+                            Design</h4>
+                        <div class="h-px bg-gray-300 w-full mb-6"></div>
+                        <p class="text-gray-600 text-lg leading-relaxed">
+                            Designing intuitive, modern interfaces using <strong>Figma</strong>. From wireframes to
+                            high-fidelity prototypes, creating engaging user experiences.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Development (Flutter) -->
+                <div
+                    class="bg-[#e5e5e5] p-10 rounded-3xl w-[85vw] md:w-[600px] h-[500px] flex flex-col justify-between group hover:bg-[#d4d4d4] transition-all duration-300 relative flex-shrink-0 cursor-pointer">
+                    <div class="flex justify-between items-start">
+                        <div
+                            class="w-20 h-20 bg-[var(--accent)] rounded-full flex items-center justify-center text-3xl text-black border border-black/10">
+                            <svg role="img" viewBox="0 0 24 24" class="w-8 h-8" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <title>Flutter</title>
+                                <path
+                                    d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z" />
+                            </svg>
+                        </div>
+                        <span class="text-4xl text-gray-400 font-light">02</span>
+                    </div>
+
+                    <div class="mt-auto">
+                        <h4 class="text-4xl md:text-5xl font-semibold mb-6 text-black tracking-tight leading-none">
+                            Development</h4>
+                        <div class="h-px bg-gray-300 w-full mb-6"></div>
+                        <p class="text-gray-600 text-lg leading-relaxed">
+                            Building performant, cross-platform mobile applications with <strong>Flutter</strong>. Focus
+                            on clean architecture and smooth animations.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 3: Backend (Firebase) -->
+                <div
+                    class="bg-[#e5e5e5] p-10 rounded-3xl w-[85vw] md:w-[600px] h-[500px] flex flex-col justify-between group hover:bg-[#d4d4d4] transition-all duration-300 relative flex-shrink-0 cursor-pointer">
+                    <div class="flex justify-between items-start">
+                        <div
+                            class="w-20 h-20 bg-[var(--accent)] rounded-full flex items-center justify-center text-3xl text-black border border-black/10">
+                            <svg role="img" viewBox="0 0 24 24" class="w-8 h-8" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <title>Firebase</title>
+                                <path
+                                    d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z" />
+                            </svg>
+                        </div>
+                        <span class="text-4xl text-gray-400 font-light">03</span>
+                    </div>
+
+                    <div class="mt-auto">
+                        <h4 class="text-4xl md:text-5xl font-semibold mb-6 text-black tracking-tight leading-none">
+                            Backend</h4>
+                        <div class="h-px bg-gray-300 w-full mb-6"></div>
+                        <p class="text-gray-600 text-lg leading-relaxed">
+                            Leveraging <strong>Firebase</strong> for real-time databases, authentication, and cloud
+                            functions to power serverless systems.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Card 4: Repository (GitHub) -->
+                <div
+                    class="bg-[#e5e5e5] p-10 rounded-3xl w-[85vw] md:w-[600px] h-[500px] flex flex-col justify-between group hover:bg-[#d4d4d4] transition-all duration-300 relative flex-shrink-0 cursor-pointer">
+                    <div class="flex justify-between items-start">
+                        <div
+                            class="w-20 h-20 bg-[var(--accent)] rounded-full flex items-center justify-center text-3xl text-black border border-black/10">
+                            <svg role="img" viewBox="0 0 24 24" class="w-8 h-8" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <title>GitHub</title>
+                                <path
+                                    d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                            </svg>
+                        </div>
+                        <span class="text-4xl text-gray-400 font-light">04</span>
+                    </div>
+
+                    <div class="mt-auto">
+                        <h4 class="text-4xl md:text-5xl font-semibold mb-6 text-black tracking-tight leading-none">
+                            Repository</h4>
+                        <div class="h-px bg-gray-300 w-full mb-6"></div>
+                        <p class="text-gray-600 text-lg leading-relaxed">
+                            Efficient version control and collaboration using <strong>GitHub</strong>. Managing
+                            codebases, conducting code reviews, and automating workflows.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="w-[10vw] flex-shrink-0"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TOOLKIT (Light Theme) -->
+    <section class="bg-[#f4f4f4] text-black py-20 px-6 md:px-20 border-t border-gray-300" data-theme="light">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-12">My Toolkit</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Flutter -->
+                <div
+                    class="flex flex-col items-center justify-center p-8 border border-gray-200 rounded-2xl bg-white hover:border-black transition-all duration-300 group cursor-default hover:shadow-lg">
+                    <div class="w-12 h-12 mb-4 text-gray-800 group-hover:text-[#02569B] transition-colors duration-300">
+                        <svg role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <title>Flutter</title>
+                            <path
+                                d="M14.314 0L2.3 12 6 15.7 21.684.013h-7.357zm.014 11.072L7.857 17.53l6.47 6.47H21.7l-6.46-6.468 6.46-6.46h-7.37z" />
+                        </svg>
+                    </div>
+                    <span
+                        class="font-mono text-sm uppercase tracking-widest group-hover:font-bold transition-all">Flutter</span>
+                </div>
+
+                <!-- Dart -->
+                <div
+                    class="flex flex-col items-center justify-center p-8 border border-gray-200 rounded-2xl bg-white hover:border-black transition-all duration-300 group cursor-default hover:shadow-lg">
+                    <div class="w-12 h-12 mb-4 text-gray-800 group-hover:text-[#0175C2] transition-colors duration-300">
+                        <svg role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <title>Dart</title>
+                            <path
+                                d="M4.105 4.105S9.158 1.58 11.684.316a3.079 3.079 0 0 1 1.481-.315c.766.047 1.677.788 1.677.788L24 9.948v9.789h-4.263V24H9.789l-9-9C.303 14.5 0 13.795 0 13.105c0-.319.18-.818.316-1.105l3.789-7.895zm.679.679v11.787c.002.543.021 1.024.498 1.508L10.204 23h8.533v-4.263L4.784 4.784zm12.055-.678c-.899-.896-1.809-1.78-2.74-2.643-.302-.267-.567-.468-1.07-.462-.37.014-.87.195-.87.195L6.341 4.105l10.498.001z" />
+                        </svg>
+                    </div>
+                    <span
+                        class="font-mono text-sm uppercase tracking-widest group-hover:font-bold transition-all">Dart</span>
+                </div>
+
+                <!-- Firebase -->
+                <div
+                    class="flex flex-col items-center justify-center p-8 border border-gray-200 rounded-2xl bg-white hover:border-black transition-all duration-300 group cursor-default hover:shadow-lg">
+                    <div class="w-12 h-12 mb-4 text-gray-800 group-hover:text-[#FFCA28] transition-colors duration-300">
+                        <svg role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <title>Firebase</title>
+                            <path
+                                d="M19.455 8.369c-.538-.748-1.778-2.285-3.681-4.569-.826-.991-1.535-1.832-1.884-2.245a146 146 0 0 0-.488-.576l-.207-.245-.113-.133-.022-.032-.01-.005L12.57 0l-.609.488c-1.555 1.246-2.828 2.851-3.681 4.64-.523 1.064-.864 2.105-1.043 3.176-.047.241-.088.489-.121.738-.209-.017-.421-.028-.632-.033-.018-.001-.035-.002-.059-.003a7.46 7.46 0 0 0-2.28.274l-.317.089-.163.286c-.765 1.342-1.198 2.869-1.252 4.416-.07 2.01.477 3.954 1.583 5.625 1.082 1.633 2.61 2.882 4.42 3.611l.236.095.071.025.003-.001a9.59 9.59 0 0 0 2.941.568q.171.006.342.006c1.273 0 2.513-.249 3.69-.742l.008.004.313-.145a9.63 9.63 0 0 0 3.927-3.335c1.01-1.49 1.577-3.234 1.641-5.042.075-2.161-.643-4.304-2.133-6.371m-7.083 6.695c.328 1.244.264 2.44-.191 3.558-1.135-1.12-1.967-2.352-2.475-3.665-.543-1.404-.87-2.74-.974-3.975.48.157.922.366 1.315.622 1.132.737 1.914 1.902 2.325 3.461zm.207 6.022c.482.368.99.712 1.513 1.028-.771.21-1.565.302-2.369.273a8 8 0 0 1-.373-.022c.458-.394.869-.823 1.228-1.279zm1.347-6.431c-.516-1.957-1.527-3.437-3.002-4.398-.647-.421-1.385-.741-2.194-.95.011-.134.026-.268.043-.4.014-.113.03-.216.046-.313.133-.689.332-1.37.589-2.025.099-.25.206-.499.321-.74l.004-.008c.177-.358.376-.719.61-1.105l.092-.152-.003-.001c.544-.851 1.197-1.627 1.942-2.311l.288.341c.672.796 1.304 1.548 1.878 2.237 1.291 1.549 2.966 3.583 3.612 4.48 1.277 1.771 1.893 3.579 1.83 5.375-.049 1.395-.461 2.755-1.195 3.933-.694 1.116-1.661 2.05-2.8 2.708-.636-.318-1.559-.839-2.539-1.599.79-1.575.952-3.28.479-5.072zm-2.575 5.397c-.725.939-1.587 1.55-2.09 1.856-.081-.029-.163-.06-.243-.093l-.065-.026c-1.49-.616-2.747-1.656-3.635-3.01-.907-1.384-1.356-2.993-1.298-4.653.041-1.19.338-2.327.882-3.379.316-.07.638-.114.96-.131l.084-.002c.162-.003.324-.003.478 0 .227.011.454.035.677.07.073 1.513.445 3.145 1.105 4.852.637 1.644 1.694 3.162 3.144 4.515z" />
+                        </svg>
+                    </div>
+                    <span
+                        class="font-mono text-sm uppercase tracking-widest group-hover:font-bold transition-all">Firebase</span>
+                </div>
+
+                <!-- Git -->
+                <div
+                    class="flex flex-col items-center justify-center p-8 border border-gray-200 rounded-2xl bg-white hover:border-black transition-all duration-300 group cursor-default hover:shadow-lg">
+                    <div class="w-12 h-12 mb-4 text-gray-800 group-hover:text-[#F05032] transition-colors duration-300">
+                        <svg role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <title>Git</title>
+                            <path
+                                d="M23.546 10.93L13.067.452c-.604-.603-1.582-.603-2.188 0L8.708 2.627l2.76 2.76c.645-.215 1.379-.07 1.889.441.516.515.658 1.258.438 1.9l2.658 2.66c.645-.223 1.387-.078 1.9.435.721.72.721 1.884 0 2.604-.719.719-1.881.719-2.6 0-.539-.541-.674-1.337-.404-1.996L12.86 8.955v6.525c.176.086.342.203.488.348.713.721.713 1.883 0 2.6-.719.721-1.889.721-2.609 0-.719-.719-.719-1.879 0-2.598.182-.18.387-.316.605-.406V8.835c-.217-.091-.424-.222-.6-.401-.545-.545-.676-1.342-.396-2.009L7.636 3.7.45 10.881c-.6.605-.6 1.584 0 2.189l10.48 10.477c.604.604 1.582.604 2.186 0l10.43-10.43c.605-.603.605-1.582 0-2.187" />
+                        </svg>
+                    </div>
+                    <span
+                        class="font-mono text-sm uppercase tracking-widest group-hover:font-bold transition-all">Git</span>
+                </div>
+
+                <!-- Docker -->
+                <div
+                    class="flex flex-col items-center justify-center p-8 border border-gray-200 rounded-2xl bg-white hover:border-black transition-all duration-300 group cursor-default hover:shadow-lg">
+                    <div class="w-12 h-12 mb-4 text-gray-800 group-hover:text-[#2496ED] transition-colors duration-300">
+                        <svg role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <title>Docker</title>
+                            <path
+                                d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z" />
+                        </svg>
+                    </div>
+                    <span
+                        class="font-mono text-sm uppercase tracking-widest group-hover:font-bold transition-all">Docker</span>
+                </div>
+
+                <!-- Figma -->
+                <div
+                    class="flex flex-col items-center justify-center p-8 border border-gray-200 rounded-2xl bg-white hover:border-black transition-all duration-300 group cursor-default hover:shadow-lg">
+                    <div class="w-12 h-12 mb-4 text-gray-800 group-hover:text-[#F24E1E] transition-colors duration-300">
+                        <svg role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <title>Figma</title>
+                            <path
+                                d="M15.852 8.981h-4.588V0h4.588c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.491-4.49 4.491zM12.735 7.51h3.117c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-3.117V7.51zm0 1.471H8.148c-2.476 0-4.49-2.014-4.49-4.49S5.672 0 8.148 0h4.588v8.981zm-4.587-7.51c-1.665 0-3.019 1.355-3.019 3.019s1.354 3.02 3.019 3.02h3.117V1.471H8.148zm4.587 15.019H8.148c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h4.588v8.98zM8.148 8.981c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h3.117V8.981H8.148zM8.172 24c-2.489 0-4.515-2.014-4.515-4.49s2.014-4.49 4.49-4.49h4.588v4.441c0 2.503-2.047 4.539-4.563 4.539zm-.024-7.51a3.023 3.023 0 0 0-3.019 3.019c0 1.665 1.365 3.019 3.044 3.019 1.705 0 3.093-1.376 3.093-3.068v-2.97H8.148zm7.704 0h-.098c-2.476 0-4.49-2.014-4.49-4.49s2.014-4.49 4.49-4.49h.098c2.476 0 4.49 2.014 4.49 4.49s-2.014 4.49-4.49 4.49zm-.097-7.509c-1.665 0-3.019 1.355-3.019 3.019s1.355 3.019 3.019 3.019h.098c1.665 0 3.019-1.355 3.019-3.019s-1.355-3.019-3.019-3.019h-.098z" />
+                        </svg>
+                    </div>
+                    <span
+                        class="font-mono text-sm uppercase tracking-widest group-hover:font-bold transition-all">Figma</span>
+                </div>
+
+                <!-- Android Studio -->
+                <div
+                    class="flex flex-col items-center justify-center p-8 border border-gray-200 rounded-2xl bg-white hover:border-black transition-all duration-300 group cursor-default hover:shadow-lg">
+                    <div class="w-12 h-12 mb-4 text-gray-800 group-hover:text-[#3DDC84] transition-colors duration-300">
+                        <svg role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <title>Android Studio</title>
+                            <path
+                                d="M19.2693 10.3368c-.3321 0-.6026.2705-.6026.6031v9.8324h-1.7379l-3.3355-6.9396c.476-.5387.6797-1.286.5243-2.0009a2.2862 2.2862 0 0 0-1.2893-1.6248v-.8124c.0121-.2871-.1426-.5787-.4043-.7407-.1391-.0825-.2884-.1234-.4402-.1234a.8478.8478 0 0 0-.4318.1182c-.2701.1671-.4248.4587-.4123.7662l-.0003.721c-1.0149.3668-1.6619 1.4153-1.4867 2.5197a2.282 2.282 0 0 0 .5916 1.2103l-3.2096 6.9064H4.0928c-1.0949-.007-1.9797-.8948-1.9832-1.9896V5.016c-.0055 1.1024.8836 2.0006 1.9859 2.0062a2.024 2.024 0 0 0 .1326-.0037h14.7453s2.5343-.2189 2.8619 1.5392c-.2491.0287-.4449.2321-.4449.4889 0 .7115-.5791 1.2901-1.3028 1.2901h-.8183zM17.222 22.5366c.2347.4837.0329 1.066-.4507 1.3007-.1296.0629-.2666.0895-.4018.0927a.9738.9738 0 0 1-.3194-.0455c-.024-.0078-.046-.0209-.0694-.0301.9701.9701 0 0 1-.2277-.1321c-.0247-.0192-.0495-.038-.0724-.0598-.0825-.0783-.1574-.1672-.21-.2757l-1.2554-2.6143-1.5585-3.2452a.7725.7725 0 0 0-.6995-.4443h-.0024a.792.792 0 0 0-.7083.4443l-1.5109 3.2452-1.2321 2.6464a.9722.9722 0 0 1-.7985.5795c-.0626.0053-.1238-.0024-.185-.0087-.0344-.0036-.069-.0053-.1025-.0124-.0489-.0103-.0954-.0278-.142-.0452-.0301-.0113-.0613-.0197-.0901-.0339-.0496-.0244-.0948-.0565-.1397-.0889-.0217-.0156-.0457-.0275-.0662-.045a.9862.9862 0 0 1-.1695-.1844.9788.9788 0 0 1-.0708-.9852l.8469-1.8223 3.2676-7.0314a1.7964 1.7964 0 0 1-.7072-1.1637c-.1555-.9799.5129-1.9003 1.4928-2.0559V9.3946a.3542.3542 0 0 1 .1674-.3155.3468.3468 0 0 1 .3541 0 .354.354 0 0 1 .1674.3155v1.159l.0129.0064a1.8028 1.8028 0 0 1 1.2878 1.378 1.7835 1.7835 0 0 1-.6439 1.7836l3.3889 7.0507.8481 1.7643zM12.9841 12.306c.0042-.6081-.4854-1.1044-1.0935-1.1085a1.1204 1.1204 0 0 0-.7856.3219 1.101 1.101 0 0 0-.323.7716c-.0042.6081.4854 1.1044 1.0935 1.1085h.0077c.6046 0 1.0967-.488 1.1009-1.0935zm-1.027 5.2768c-.1119.0005-.2121.0632-.2571.1553l-1.4127 3.0342h3.3733l-1.4564-3.0328a.274.274 0 0 0-.2471-.1567zm8.1432-6.7459l-.0129-.0001h-.8177a.103.103 0 0 0-.103.103v12.9103a.103.103 0 0 0 .0966.103h.8435c.9861-.0035 1.7836-.804 1.7836-1.79V9.0468c0 .9887-.8014 1.7901-1.7901 1.7901zM2.6098 5.0161v.019c.0039.816.6719 1.483 1.4874 1.4869a12.061 12.061 0 0 1 .1309-.0034h1.1286c.1972-1.315.7607-2.525 1.638-3.4859H4.0993c-.9266.0031-1.6971.6401-1.9191 1.4975.2417.0355.4296.235.4296.4859zm6.3381-2.8977L7.9112.3284a.219.219 0 0 1 0-.2189A.2384.2384 0 0 1 8.098 0a.219.219 0 0 1 .1867.1094l1.0496 1.8158a6.4907 6.4907 0 0 1 5.3186 0L15.696.1094a.2189.2189 0 0 1 .3734.2189l-1.0302 1.79c1.6671.9125 2.7974 2.5439 3.0975 4.4018l-12.286-.0014c.3004-1.8572 1.4305-3.488 3.0972-4.4003zm5.3774 2.6202a.515.515 0 0 0 .5271.5028.515.515 0 0 0 .5151-.5151.5213.5213 0 0 0-.8885-.367.5151.5151 0 0 0-.1537.3793zm-5.7178-.0067a.5151.5151 0 0 0 .5207.5095.5086.5086 0 0 0 .367-.1481.5215.5215 0 1 0-.734-.7341.515.515 0 0 0-.1537.3727z" />
+                        </svg>
+                    </div>
+                    <span
+                        class="font-mono text-sm uppercase tracking-widest group-hover:font-bold transition-all">Android
+                        Studio</span>
+                </div>
+
+                <!-- GitHub Actions -->
+                <div
+                    class="flex flex-col items-center justify-center p-8 border border-gray-200 rounded-2xl bg-white hover:border-black transition-all duration-300 group cursor-default hover:shadow-lg">
+                    <div class="w-12 h-12 mb-4 text-gray-800 group-hover:text-[#2088FF] transition-colors duration-300">
+                        <svg role="img" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                            <title>GitHub Actions</title>
+                            <path
+                                d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z" />
+                        </svg>
+                    </div>
+                    <span
+                        class="font-mono text-sm uppercase tracking-widest group-hover:font-bold transition-all">Actions</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS (Dark Theme) -->
+    <section id="work" class="bg-black text-white py-40 px-6 md:px-20 rounded-t-[3rem] -mt-10 relative z-10"
+        data-theme="dark">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20">
+                <h2 class="text-4xl md:text-8xl font-bold">Selected<br>Works</h2>
+                <p class="text-gray-400 max-w-xs mt-4 md:mt-0 text-right">A curated selection of projects that
+                    demonstrate performance & scale.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-20">
+                <!-- Project 1 -->
+                <div class="project-card group cursor-pointer">
+                    <div
+                        class="project-bg rounded-2xl aspect-[4/3] mb-8 relative overflow-hidden group-hover:scale-[1.02] transition duration-500">
+                        <!-- Decorative BGs -->
+                        <div class="project-pattern"></div>
+                        <div class="project-watermark">01</div>
+
+                        <!-- Content -->
+                        <div class="w-full h-full flex flex-col items-center justify-center relative z-10">
+                            <div class="text-gray-500 font-bold text-2xl group-hover:text-white transition">Aegis</div>
+                            <div
+                                class="w-8 h-1 bg-[var(--accent)] mt-4 transform scale-x-0 group-hover:scale-x-100 transition duration-300">
+                            </div>
+                        </div>
+
+                        <div
+                            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center z-20">
+                            <span
+                                class="border border-[var(--accent)] text-[var(--accent)] px-4 py-2 rounded-full uppercase text-sm bg-black/50 backdrop-blur-sm">View
+                                Case</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-3xl font-bold mb-2">Project Aegis</h3>
+                            <p class="text-gray-400">Fintech Inclusion</p>
+                        </div>
+                        <span class="text-sm font-mono border border-gray-700 px-2 py-1 rounded">2024</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card group cursor-pointer md:mt-32">
+                    <div
+                        class="project-bg rounded-2xl aspect-[4/3] mb-8 relative overflow-hidden group-hover:scale-[1.02] transition duration-500">
+                        <!-- Decorative BGs -->
+                        <div class="project-pattern"></div>
+                        <div class="project-watermark">02</div>
+
+                        <!-- Content -->
+                        <div class="w-full h-full flex flex-col items-center justify-center relative z-10">
+                            <div class="text-gray-500 font-bold text-2xl group-hover:text-white transition">5G Toggle
+                            </div>
+                            <div
+                                class="w-8 h-1 bg-[var(--accent)] mt-4 transform scale-x-0 group-hover:scale-x-100 transition duration-300">
+                            </div>
+                        </div>
+
+                        <div
+                            class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition duration-500 flex items-center justify-center z-20">
+                            <span
+                                class="border border-[var(--accent)] text-[var(--accent)] px-4 py-2 rounded-full uppercase text-sm bg-black/50 backdrop-blur-sm">View
+                                Case</span>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-3xl font-bold mb-2">5G Toggle</h3>
+                            <p class="text-gray-400">System Utility</p>
+                        </div>
+                        <span class="text-sm font-mono border border-gray-700 px-2 py-1 rounded">2023</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-32 text-center">
+                <a href="#" class="btn-green magnetic nav-link text-lg px-8 py-4">View All Projects ➜</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PHILOSOPHY (Dark Theme) -->
+    <section class="bg-black text-white py-40 px-6 md:px-20" data-theme="dark">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-sm font-bold uppercase tracking-widest text-[var(--accent)] mb-8">Philosophy</h2>
+            <p class="text-4xl md:text-6xl font-bold leading-tight">
+                "I believe in software that is <span class="text-gray-500">fast by default</span>, respects user
+                privacy, and runs efficiently on any hardware."
+            </p>
+    </section>
+
+    <!-- TIMELINE SECTION (Dark Theme) - Straight Vertical Spaced -->
+    <section id="timeline-section" class="bg-black text-white relative z-10 py-20" data-theme="dark">
+        <h2 class="text-center text-4xl md:text-6xl font-bold mb-20 relative z-20">My Journey</h2>
+
+        <div class="max-w-6xl mx-auto relative px-6">
+
+            <!-- The Straight Line Container (Full Height of the list) -->
+            <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-1 bg-gray-800 -translate-x-1/2"></div>
+
+            <!-- The Moving Green Line (SVG Overlay) -->
+            <svg class="absolute top-0 left-8 md:left-1/2 -translate-x-1/2 w-4 h-full pointer-events-none z-10 overflow-visible"
+                preserveAspectRatio="none">
+                <!-- Add a glow filter def if not present in main SVG, or use CSS filter -->
+                <defs>
+                    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                        <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                        <feMerge>
+                            <feMergeNode in="coloredBlur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+                <line x1="2" y1="0" x2="2" y2="100%" stroke="var(--accent)" stroke-width="4" id="straight-line-active"
+                    pathLength="1" style="filter: drop-shadow(0 0 8px var(--accent));" />
+            </svg>
+
+            <!-- Items Container -->
+            <div class="relative z-20 pb-40">
+
+                <!-- Item 1 -->
+                <div
+                    class="timeline-item min-h-screen flex items-center justify-center relative grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
+                    <!-- Dot -->
+                    <div
+                        class="absolute left-8 md:left-1/2 w-6 h-6 bg-black border-4 border-[var(--accent)] rounded-full -translate-x-1/2 z-30 shadow-[0_0_15px_var(--accent)]">
+                    </div>
+
+                    <!-- Content (Left or Right) -->
+                    <div class="md:text-right pl-20 md:pl-0">
+                        <h3 class="text-5xl md:text-7xl font-bold text-white mb-4">Flutter Developer</h3>
+                        <p class="text-[var(--accent)] text-2xl font-mono mb-6">2024 - Present</p>
+                        <p class="text-gray-400 text-xl md:text-2xl leading-relaxed">
+                            Architected a student platform using Flutter. Led the technical team and managed deployment
+                            to the Play Store.
+                        </p>
+                    </div>
+                    <!-- Spacer -->
+                    <div class="hidden md:block"></div>
+                </div>
+
+                <!-- Item 2 -->
+                <div
+                    class="timeline-item min-h-screen flex items-center justify-center relative grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
+                    <div
+                        class="absolute left-8 md:left-1/2 w-6 h-6 bg-black border-4 border-[var(--accent)] rounded-full -translate-x-1/2 z-30 shadow-[0_0_15px_var(--accent)]">
+                    </div>
+
+                    <div class="hidden md:block"></div>
+                    <div class="pl-20 md:pl-0">
+                        <h3 class="text-5xl md:text-7xl font-bold text-white mb-4">Content Creator</h3>
+                        <p class="text-[var(--accent)] text-2xl font-mono mb-6">2023 - 2024</p>
+                        <p class="text-gray-400 text-xl md:text-2xl leading-relaxed">
+                            Managed digital content strategy and AI voice generation workflows for a startup serving
+                            international NRI clients.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div
+                    class="timeline-item min-h-screen flex items-center justify-center relative grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-20">
+                    <div
+                        class="absolute left-8 md:left-1/2 w-6 h-6 bg-black border-4 border-[var(--accent)] rounded-full -translate-x-1/2 z-30 shadow-[0_0_15px_var(--accent)]">
+                    </div>
+
+                    <div class="md:text-right pl-20 md:pl-0">
+                        <h3 class="text-5xl md:text-7xl font-bold text-white mb-4">Indie Dev</h3>
+                        <p class="text-[var(--accent)] text-2xl font-mono mb-6">2022 - 2023</p>
+                        <p class="text-gray-400 text-xl md:text-2xl leading-relaxed">
+                            Deep dive into system optimization, Linux configurations, and Docker containerization for
+                            personal projects.
+                        </p>
+                    </div>
+                    <div class="hidden md:block"></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE 2 ROTATED (Dark Theme) -->
+    <div class="bg-black py-20 overflow-hidden relative z-20" data-theme="dark">
+        <div class="bg-[var(--accent)] text-black py-4 transform -rotate-1 scale-110">
+            <div class="marquee-container text-2xl font-bold uppercase tracking-tight">
+                <div class="marquee-content">
+                    Let's Build Something Amazing • Contact Me Today • Available for Freelance •
+                    Let's Build Something Amazing • Contact Me Today • Available for Freelance •
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer id="contact" class="bg-black text-white py-40 px-6" data-theme="dark">
+        <div class="max-w-7xl mx-auto text-center">
+            <p class="text-gray-500 mb-8 uppercase tracking-widest">What's Next?</p>
+            <h1
+                class="text-[12vw] font-bold leading-none tracking-tighter text-white mix-blend-difference mb-12 hover:text-[var(--accent)] transition duration-500 cursor-pointer">
+                LET'S TALK
+            </h1>
+
+            <div class="flex flex-col md:flex-row justify-center gap-8 mb-20">
+                <a href="mailto:rakesharavind123@gmail.com"
+                    class="text-xl border-b border-gray-700 hover:border-[var(--accent)] hover:text-[var(--accent)] transition pb-1">rakesharavind123@gmail.com</a>
+                <a href="https://www.linkedin.com/in/rakesharavind/" target="_blank"
+                    class="text-xl border-b border-gray-700 hover:border-[var(--accent)] hover:text-[var(--accent)] transition pb-1">LinkedIn</a>
+                <a href="http://github.com/rakesharavind1/" target="_blank"
+                    class="text-xl border-b border-gray-700 hover:border-[var(--accent)] hover:text-[var(--accent)] transition pb-1">GitHub</a>
+            </div>
+
+            <div class="flex justify-between mt-20 text-gray-600 text-sm uppercase border-t border-gray-900 pt-8">
+                <div>Visakhapatnam, India</div>
+                <div>© 2025 P V Rakesh</div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
